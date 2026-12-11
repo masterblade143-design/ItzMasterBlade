@@ -18,7 +18,7 @@ addEventListener("error",function(e){if(e.message&&e.message.indexOf("ResizeObse
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Exo+2:wght@500;600;700&amp;family=Fraunces:ital,wght@1,500;1,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Orbitron:wght@500;700;900&amp;family=Outfit:wght@300;400;500;600;700&amp;family=Oxanium:wght@300;400;600&amp;family=Rajdhani:wght@600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Chakra+Petch:wght@500;600;700&amp;family=Exo+2:wght@500;600;700&amp;family=Fraunces:ital,wght@1,500;1,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Orbitron:wght@500;700;900&amp;family=Outfit:wght@300;400;500;600;700&amp;family=Oxanium:wght@300;400;600&amp;family=Rajdhani:wght@600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <style>
 :root{
   box-sizing:border-box;
@@ -550,6 +550,64 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
 }
 @media (max-width:1099px){.dock [data-lay="wide"]{display:none}}
 @media (prefers-reduced-motion:reduce){#amb{display:none}.aurora{transition:none}::view-transition-new(root){animation:none}}
+
+/* ===== refinement: quieter, more personal ===== */
+:root,:root[data-theme="midnight"]{--bg1:#08080D;--bg2:#171321;--card:rgba(23,19,33,.7);--tile:rgba(169,149,238,.05);--line:rgba(180,165,235,.15);--violet:#a995ee;--glow:rgba(0,0,0,0);--hi:rgba(255,255,255,.025);--chipbg:rgba(169,149,238,.08);--grad:linear-gradient(#a995ee,#a995ee);--text:#ebe7f5;--mute:#a39fb8;--bd:rgba(169,149,238,.4);--spot:transparent;--halo:transparent}
+.aurora,#halo,#grain{display:none!important}
+body main{gap:30px}
+body main .card:not(.pw){background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:8px}
+body main .card:not(.pw)::before{display:none}
+body main .card:not(.pw):hover{transform:none;border-color:var(--bd)}
+body main h2{text-shadow:none;text-transform:none;letter-spacing:0;font:italic 500 1.3rem/1.2 Fraunces,Georgia,serif;color:var(--text);margin:0 0 12px}
+body main h2::after{content:"";display:block;width:26px;height:2px;margin-top:7px;background:var(--violet);opacity:.7}
+body main .ph h2::after{display:none}
+.note{font:600 1.2rem Caveat,"Segoe Script",cursive;color:var(--violet);display:inline-block;transform:rotate(-2.5deg)}
+:root:not([data-theme]) .who h1{font:600 clamp(2.2rem,5.5vw,3.4rem)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;background:none;-webkit-text-fill-color:var(--text);color:var(--text);animation:none}
+.byline{margin:.35rem 0 0;font:.78rem var(--mono);color:var(--violet);letter-spacing:.04em}
+body main .card.hero{background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:6px 0 38px;gap:36px}
+.tilt-wrap::before{display:none}
+.avatar{border-radius:4px;padding:7px 7px 30px;background:#e8e4f2;transform:rotate(-2.5deg);box-shadow:0 10px 22px -14px #000}
+.avatar img{border-radius:2px}.avatar .glare{display:none}
+.avatar::after{content:"that’s me";position:absolute;left:0;right:0;bottom:4px;text-align:center;font:600 1.05rem Caveat,cursive;color:#2a2438}
+.starbox::before,.starbox::after{display:none}.starbox img{animation:none;filter:none;opacity:.9}
+.quote{border:0;background:none;padding:0;margin-top:18px;width:auto}
+.quote .qe{animation:none;filter:none}
+.quote .qt{font:italic 500 1.05rem Fraunces,Georgia,serif;letter-spacing:.01em;text-transform:none;background:none;-webkit-text-fill-color:var(--violet);color:var(--violet);animation:none}
+.quote b{opacity:.5}
+body main .card.ticker{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}
+body main .ticker b{background:none;color:var(--violet);text-shadow:none;font:500 .72rem var(--mono);letter-spacing:.14em}
+body main .card.about,body main .card.links,body main .card.games,body main .card.interests{background:none;border:0;border-radius:0;padding:4px 0}
+body main .card.about{border-left:2px solid var(--violet);padding-left:24px}
+body main .linklist a{background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:10px 2px;color:var(--text)}
+body main .linklist a:hover{background:none;color:var(--violet);transform:translateX(4px);box-shadow:none}
+body main .game{background:none;border:0;border-bottom:1px dotted var(--line);border-radius:0;padding:12px 0}
+body main .game:hover{transform:none;border-color:var(--line)}
+.chips{gap:8px 20px}body main .chip{background:none;border:0;border-bottom:1px dashed var(--bd);border-radius:0;padding:2px 0}
+.now{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start}
+.sticky{padding:18px 20px 14px;background:rgba(169,149,238,.1);border:1px solid var(--line);border-radius:3px;transform:rotate(-1deg)}
+.sticky p,.explore p{margin:0 0 6px;line-height:1.55}.sticky strong{color:var(--text)}
+.journey{grid-column:1/-1;padding:4px 0}
+.jintro{margin:0 0 20px;color:var(--mute);max-width:52ch}
+.tl{list-style:none;margin:0 0 0 7px;padding:0 0 0 30px;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px}.tl li:nth-child(even){margin-left:14px}
+.tl li::before{content:"";position:absolute;left:-37px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg1);border:2px solid var(--violet)}
+.tl li.tl-live::before{background:var(--violet)}
+.tl .tl-s{font:.68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.tl h3{margin:2px 0 2px;font:600 1.2rem Fraunces,Georgia,serif}.tl p{margin:0;font:.8rem var(--mono);color:var(--mute)}
+body main .card.about:hover{border-color:transparent;border-left-color:var(--violet)}
+body main .card.projects{background:none;border:0;padding:0}
+.pgrid{display:block;counter-reset:pj}
+.proj{display:grid;grid-template-columns:3rem 1fr auto;gap:4px 18px;padding:22px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.proj:hover{transform:none;box-shadow:none}.proj:hover h3{color:var(--violet)}
+.proj::before{counter-increment:pj;content:counter(pj,decimal-leading-zero);grid-column:1;grid-row:1/4;font:italic 500 1.6rem Fraunces,Georgia,serif;color:var(--violet);opacity:.8}
+.proj h3{grid-column:2;grid-row:1;font:600 1.35rem Fraunces,Georgia,serif;letter-spacing:-.01em;transition:color .2s}
+.proj .st{grid-column:3;grid-row:1;justify-self:end}.st::before{box-shadow:none}
+.proj p{grid-column:2/-1;grid-row:2;max-width:62ch}.proj .pf{grid-column:2/-1;grid-row:3}
+.pshot{grid-column:2/-1;grid-row:4;width:100%;max-height:260px;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin-top:12px}
+@media (max-width:560px){.now{grid-template-columns:1fr}.proj{grid-template-columns:2.4rem 1fr}.proj .st{grid-column:2;grid-row:2;justify-self:start}.proj p{grid-column:2;grid-row:3}.proj .pf{grid-column:2;grid-row:4}.pshot{grid-row:5;grid-column:2}}
+.gdeco,.gwrap{animation:none!important}.gwrap.glow::after{display:none}.gwrap img,.gwrap:hover img,.gdeco{filter:none}
+.lt i{animation:none;opacity:.35}.lt img{filter:var(--lf)}
+.ship{filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
 </style></head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -603,6 +661,7 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
     </div>
     <div class="who">
       <h1>ItzMasterBlade⚚</h1>
+      <p class="byline">Shivang Debnath · student · code, design, AI, piano</p>
       <div class="tag"><i></i>online · he/him ·  · INFJ · 10/02</div>
       <p class="f-hero">Hey there! I'm Blade. I'm a gamer, a creator, and someone who's always curious about what’s on the horizon. Whether I'm diving into a new game world, tinkering with code and AI, or crafting something from scratch, I thrive on the thrill of transforming ideas into reality. Tech and creative challenges really fuel my passion, and I'm constantly on the lookout for new discoveries and projects to tackle. I'm all about learning, building, and exploring. So glad you stopped by my little corner of the internet!~</p>
       <p class="quote"><span class="qe" aria-hidden="true">🎯</span><span class="qt">Sharp Aim <b>·</b> Perfect Accuracy <b>·</b> No Single Mistake</span></p>
@@ -616,14 +675,14 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
   </section>
 
   <section class="card about">
-    <h2>// about</h2>
+    <h2>about</h2>
     <p class="f-about">I find myself moving from one game to another, each offering its own unique vibe. Minecraft lets my creativity run wild, while Roblox is packed with endless possibilities. Asphalt Legends gets my heart racing with pure adrenaline, and War Thunder challenges me to think strategically. When I'm not gaming, I dive into tech, creative design, and coding, with music always playing in the background. I enjoy experimenting with fresh ideas, tackling various projects, and noticing those little details that truly make a difference.
 
 </p>
   </section>
 
   <section class="card links">
-    <h2>// links</h2>
+    <h2>links</h2>
     <nav class="linklist" id="links">
       <a href="https://www.youtube.com/@ItzMasterBlade" style="--b:#ff2d3d"><span class="lk"><span class="ico"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></span>YouTube</span><small>↗</small></a>
       <a href="https://www.twitch.tv/masterblade51" data-edit="Twitch" style="--b:#9146ff"><span class="lk"><span class="ico"><svg viewBox="0 0 24 24"><path d="M11.6 4.7h1.7v5.1h-1.7zm4.7 0H18v5.1h-1.7zM6 0 1.7 4.3v15.4h5.1V24l4.3-4.3h3.4l7.8-7.3V0H6zm14.6 11.6-3.4 3.4h-3.4l-3 3v-3H6.8V1.7h13.8v9.9z"/></svg></span>Twitch</span><small>↗</small></a>
@@ -633,8 +692,13 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
     </nav>
   </section>
 
+  <section class="now" id="now" aria-label="Right now">
+    <div class="sticky"><h2>working on</h2><p><strong>Moon Cycle Web</strong>, the 3D lunar simulator. Still building it.</p><span class="note">work in progress</span></div>
+    <div class="explore"><h2>currently exploring</h2><p>AI, programming, creative design and piano.</p></div>
+  </section>
+
   <section class="card clock" aria-label="Live clock, India Standard Time">
-    <h2>// live clock</h2>
+    <h2>live clock</h2>
     <div class="clk">
       <time class="ck-time" id="ck-time"><span id="ck-h">--</span><span class="colon">:</span><span id="ck-m">--</span><small id="ck-s">--</small></time>
       <div class="ck-meta"><b id="ck-day">—</b><span id="ck-date">—</span><em>IST · UTC+05:30</em></div>
@@ -644,7 +708,7 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
   </section>
 
   <section class="card themes">
-    <h2>// theme</h2>
+    <h2>theme</h2>
     <div class="seg init wrap" id="themeSeg" role="radiogroup" aria-label="Theme">
       <span class="thumb"></span>
       <button type="button" role="radio" data-theme-btn="midnight"><i class="sw sw-midnight"></i>Midnight<span class="x"> Nova</span></button>
@@ -659,7 +723,7 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
   </section>
 
   <section class="card games">
-    <h2>// games</h2>
+    <h2>beyond the screen</h2>
     <div class="gamegrid">
       <div class="game"><strong><svg class="gl" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><polygon points="14,2 26,8.5 14,15 2,8.5" fill="#6cc24a"/><polygon points="2,8.5 14,15 14,26.5 2,20" fill="#8b5a34"/><polygon points="26,8.5 14,15 14,26.5 26,20" fill="#6a4226"/><polygon points="2,8.5 14,15 14,18.4 2,12" fill="#4d9a38"/><polygon points="26,8.5 14,15 14,18.4 26,12" fill="#3b7d2b"/><polygon points="14,2 26,8.5 14,15 2,8.5" fill="none" stroke="rgba(255,255,255,.25)" stroke-width=".8"/></svg>Minecraft</strong><span>Builds, redstone, survival</span><div class="bar"><i style="--w:92%"></i></div></div>
       <div class="game"><strong><svg class="gl" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><g transform="rotate(14 14 14)"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5.5 5.5h17v17h-17z M11 11v6h6v-6z"/></g></svg>Roblox</strong><span>Obbies, tycoons, hangouts</span><div class="bar"><i style="--w:80%"></i></div></div>
@@ -669,7 +733,7 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
   </section>
 
   <section class="card interests">
-    <h2>// interests</h2>
+    <h2>also into</h2>
     <div class="chips">
       <span class="chip">🎮 Gaming</span><span class="chip">🏗 Building</span><span class="chip">🚗 Cars</span>
       <span class="chip">✈ Military tech</span><span class="chip">🎧 Music</span><span class="chip">💻 Tech</span><span class="chip">🎨 Design</span>
@@ -678,10 +742,10 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
 
   <section class="gcorner" id="gaming" aria-labelledby="gcTitle">
     <div class="gchead">
-      <div class="gct"><h2 id="gcTitle">// gaming corner</h2><p>Skins, worlds and a little pixel adventure.</p></div>
+      <div class="gct"><h2 id="gcTitle">gaming corner</h2><p>Skins, worlds and a little pixel adventure.</p></div>
     </div>
   <section class="card fitcheck">
-    <h2>// Fitcheck</h2>
+    <h2>Fitcheck</h2>
     <h3>My skins</h3>
     <div class="skin">
       <h4>Minecraft skin</h4>
@@ -692,7 +756,7 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
   </section>
 
   <section class="card mcw" id="mcworld" aria-label="Minecraft world showcase">
-    <div class="mch"><h2>// minecraft world showcase</h2><span class="mcbadge">screenshots coming soon</span></div>
+    <div class="mch"><h2>minecraft world showcase</h2><span class="mcbadge">screenshots coming soon</span></div>
     <h3 class="mcname">World</h3>
     <!-- To add screenshots later: replace a <div class="mcshot ph"> ... </div> with <figure class="mcshot"><img src="assets/img/your-image.png" alt="Describe the shot"></figure> -->
     <div class="mcgrid">
@@ -706,7 +770,7 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
 
   <section class="card pw" id="pw" aria-label="Pixel World, an interactive pixel-art game">
     <div class="pw-top">
-      <h2>// pixel world</h2>
+      <h2>pixel world</h2>
       <span class="pw-sub">explore · collect · discover</span>
     </div>
     <div class="pw-stage" id="pwStage" tabindex="0" role="application" aria-label="Pixel World game. Arrow keys or A and D to move, W or Space to jump, E to interact, J for the journal.">
@@ -732,9 +796,15 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
 
   <div class="stardiv" aria-hidden="true"><i></i><img src="assets/img/star-chrome.png" alt=""><i></i></div>
 
+  <section class="journey" id="journey" aria-labelledby="jTitle">
+    <h2 id="jTitle">journey so far</h2>
+    <p class="jintro">What’s built, what’s being built and what’s next. No dates, just where things stand.</p>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
   <section class="card projects">
     <div class="ph">
-      <h2>// project archive</h2>
+      <h2>project archive</h2><span class="note">Nexora is the one that’s live</span>
       <div class="seg init" id="pfilter" aria-label="Filter projects"><span class="thumb"></span>
         <button type="button" data-f="All" aria-pressed="true">All</button><button type="button" data-f="Live" aria-pressed="false">Live</button><button type="button" data-f="Building" aria-pressed="false">Building</button><button type="button" data-f="Planned" aria-pressed="false">Planned</button>
       </div>
@@ -743,12 +813,12 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
   </section>
 
   <section class="card spotify">
-    <h2>// playlist</h2>
+    <h2>playlist</h2>
     <iframe title="Spotify playlist" data-testid="embed-iframe" src="https://open.spotify.com/embed/playlist/73anvKcTVLq4x5WQDbKnmY?utm_source=generator&amp;si=06d3674301ed4554" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </section>
 
   <section class="card contact" id="contact" aria-label="Anonymous message form">
-    <h2>// anonymous inbox</h2>
+    <h2>anonymous inbox</h2>
     <p class="ct-intro">Feedback, ideas, questions, or just a hello. No name, no email, no account. Only I can read it.</p>
     <form id="ctForm" novalidate autocomplete="off">
       <fieldset class="ct-topics"><legend>Topic</legend>
@@ -841,10 +911,12 @@ html[data-theme="starlight"] #grain{opacity:.05;mix-blend-mode:multiply}
       (p.tech||[]).forEach(function(t){tc.appendChild(mk("span",null,t))});
       pf.appendChild(tc);
       if(p.link){var a=mk("a","plink",(p.linkText||"Open")+" ↗");a.href=p.link;a.target="_blank";a.rel="noopener";pf.appendChild(a)}
-      c.appendChild(pf);pgrid.appendChild(c);
+      c.appendChild(pf);if(p.img){var im=mk("img","pshot");im.src=p.img;im.alt=p.title+" screenshot";im.loading="lazy";c.appendChild(im)}pgrid.appendChild(c);
     });
     if(!n)pgrid.appendChild(mk("p","pempty","Nothing here yet. Check back soon."));
   }
+  (function(){var tl=document.getElementById("tl");if(!tl)return;var ord={Live:0,Building:1,Planned:2},lab={Live:"live now",Building:"in progress",Planned:"up next"};
+    projects.slice().sort(function(a,b){return ord[a.status||"Live"]-ord[b.status||"Live"]}).forEach(function(p){var st=p.status||"Live",li=mk("li","tl-"+st.toLowerCase());li.appendChild(mk("span","tl-s",lab[st]));li.appendChild(mk("h3",null,p.title));li.appendChild(mk("p",null,(p.tech||[]).join(" · ")));tl.appendChild(li)})})();
   renderProjects("All");
 
   // ---- segmented controls (sliding thumb)
